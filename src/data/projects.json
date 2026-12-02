@@ -1,0 +1,8 @@
+[
+  {
+    "name": "gguf-check",
+    "description": "Check GGUF model files for hidden payloads and tampered chat templates – locally in your browser.",
+    "pageUrl": "https://bramblebit.github.io/gguf-check/",
+    "codeUrl": "https://github.com/bramblebit/gguf-check"
+  }
+]

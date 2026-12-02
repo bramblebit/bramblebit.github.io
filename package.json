@@ -1,0 +1,24 @@
+{
+  "name": "bramblebit-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Organisations-Seite von bramblebit: Projektübersicht, Impressum, Datenschutz",
+  "scripts": {
+    "build": "tsx src/build.ts",
+    "test": "vitest run",
+    "lint": "eslint . && tsc --noEmit",
+    "check-authors": "tsx scripts/check-authors.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
+    "html-validate": "^10.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.0.0"
+  }
+}
