@@ -34,7 +34,12 @@ describe("Build", () => {
     );
   });
   it("bricht bei fehlendem Betreiberfeld ab", () => {
-    expect(() => build({ outDir: out, operator: { ...operator, city: "" }, projects })).toThrow(/city/);
+    expect(() => build({ outDir: path.join(tmpdir(), "x"), operator: { ...operator, city: "" }, projects })).toThrow(/city/);
+  });
+  it("lehnt Projekt-URLs ohne https:// ab", () => {
+    const dir = path.join(mkdtempSync(path.join(tmpdir(), "site-")), "d");
+    expect(() => build({ outDir: dir, operator, projects: [{ ...extra, codeUrl: "javascript:alert(1)" }] })).toThrow(/https/);
+    expect(() => build({ outDir: dir, operator, projects: [extra] })).not.toThrow();
   });
   it("escaped HTML in Daten", () => {
     expect(escapeHtml(`<a href="x">&'`)).toBe("&lt;a href=&quot;x&quot;&gt;&amp;&#39;");

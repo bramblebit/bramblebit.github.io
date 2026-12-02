@@ -6,10 +6,16 @@ export const EXPECTED = "Factory <factory@localhost>";
 
 /** Liefert Commits, deren Autor oder Committer nicht EXPECTED ist. */
 export function findForeignCommits(repoDir: string): string[] {
-  const out = execFileSync("git", ["log", "--all", "--format=%H%x09%an <%ae>%x09%cn <%ce>%x09%s"], {
-    cwd: repoDir,
-    encoding: "utf8",
-  });
+  let out: string;
+  try {
+    out = execFileSync("git", ["log", "--all", "--format=%H%x09%an <%ae>%x09%cn <%ce>%x09%s"], {
+      cwd: repoDir,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+  } catch {
+    throw new Error("git log fehlgeschlagen (kein Git-Repository oder noch keine Commits)");
+  }
   return out
     .split("\n")
     .filter((l) => l.trim() !== "")

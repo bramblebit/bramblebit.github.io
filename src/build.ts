@@ -69,6 +69,13 @@ export function validate(operator: Operator, projects: Project[]): void {
   projects.forEach((p, i) =>
     requireStrings(p, ["name", "description", "pageUrl", "codeUrl"], `projects.json[${i}]`),
   );
+  projects.forEach((p, i) => {
+    for (const key of ["pageUrl", "codeUrl"] as const) {
+      if (!/^https:\/\//.test(p[key])) {
+        throw new Error(`projects.json[${i}]: "${key}" muss mit https:// beginnen`);
+      }
+    }
+  });
 }
 
 export function build({ outDir, operator, projects }: BuildOptions): void {
